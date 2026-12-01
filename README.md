@@ -1,6 +1,6 @@
-# gitops-demo — Module DevSecOps (TP1, TP2, TP3)
+# tp-devsecops — Module DevSecOps (TP1, TP2, TP3)
 
-[![Scan de sécurité (Trivy)](https://github.com/Fatih-RT/gitops-demo/actions/workflows/trivy-scan.yml/badge.svg)](https://github.com/Fatih-RT/gitops-demo/actions/workflows/trivy-scan.yml)
+[![Scan de sécurité (Trivy)](https://github.com/Fatih-RT/tp-devsecops/actions/workflows/trivy-scan.yml/badge.svg)](https://github.com/Fatih-RT/tp-devsecops/actions/workflows/trivy-scan.yml)
 
 Dépôt de rendu du module DevSecOps : cluster Kubernetes local, livraison GitOps avec ArgoCD et
 analyse de vulnérabilités de conteneurs avec Trivy.
@@ -58,8 +58,8 @@ automatiquement : le dépôt Git est la seule source de vérité.
 ## Reproduire le TP sur la VM
 
 ```bash
-git clone https://github.com/Fatih-RT/gitops-demo.git
-cd gitops-demo
+git clone https://github.com/Fatih-RT/tp-devsecops.git
+cd tp-devsecops
 chmod +x scripts/*.sh trivy/scan.sh
 
 ./scripts/00-setup-git-ssh.sh "email@example.com" "Prenom Nom"   # TP2 étape 0

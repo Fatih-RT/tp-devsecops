@@ -62,7 +62,7 @@ Le résultat attendu est zéro vulnérabilité critique, ou un nombre très réd
 ### Résultat observé dans la CI de ce dépôt
 
 Scans lancés par GitHub Actions le 11 septembre 2026
-([run 34571860131](https://github.com/Fatih-RT/gitops-demo/actions/runs/34571860131)) :
+([run 34571860131](https://github.com/Fatih-RT/tp-devsecops/actions/runs/34571860131)) :
 
 | Image | Périmètre | CRITICAL | HIGH | MEDIUM | LOW | Total |
 | --- | --- | --- | --- | --- | --- | --- |

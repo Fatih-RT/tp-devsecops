@@ -33,12 +33,12 @@ Automatisé par [`scripts/00-setup-git-ssh.sh`](../scripts/00-setup-git-ssh.sh).
 
 ## Étape 1 — Dépôt Git
 
-Dépôt utilisé : **https://github.com/Fatih-RT/gitops-demo**, branche `main`.
+Dépôt utilisé : **https://github.com/Fatih-RT/tp-devsecops**, branche `main`.
 
 ```bash
-mkdir ~/gitops-demo && cd ~/gitops-demo
+mkdir ~/tp-devsecops && cd ~/tp-devsecops
 git init
-git remote add origin git@github.com:Fatih-RT/gitops-demo.git
+git remote add origin git@github.com:Fatih-RT/tp-devsecops.git
 echo "# Démo GitOps avec ArgoCD" > README.md
 git add . && git commit -m "Premier commit - Initialisation"
 git branch -m master main     # si la branche locale s'appelle encore master
@@ -52,7 +52,7 @@ active, `git branch -m master main` la renomme. `main` est la convention GitHub 
 Organisation retenue :
 
 ```
-gitops-demo/
+tp-devsecops/
 ├── app/        # manifests Kubernetes synchronisés par ArgoCD
 ├── argocd/     # définitions des Application ArgoCD (GitOps appliqué à ArgoCD lui-même)
 ├── trivy/      # TP3
@@ -89,7 +89,7 @@ Ce dépôt est **public**, donc ArgoCD le clone en HTTPS sans identifiants. Pour
 procédure est la suivante :
 
 - **Settings > Repositories > Connect Repo using SSH** dans l'interface ArgoCD ;
-- URL : `git@github.com:Fatih-RT/gitops-demo.git` ;
+- URL : `git@github.com:Fatih-RT/tp-devsecops.git` ;
 - coller la clé **privée** (`cat ~/.ssh/id_ed25519`) dans le champ dédié ;
 - valider, ArgoCD teste la connexion.
 
@@ -101,7 +101,7 @@ Création de l'application :
 
 ```bash
 argocd app create nginx-demo \
-  --repo https://github.com/Fatih-RT/gitops-demo.git \
+  --repo https://github.com/Fatih-RT/tp-devsecops.git \
   --path app \
   --dest-server https://kubernetes.default.svc \
   --dest-namespace nginx-demo

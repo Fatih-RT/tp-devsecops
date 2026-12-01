@@ -3,7 +3,7 @@
   hosts: tp_vm
   gather_facts: true
   vars:
-    repo_dest: "/home/{{ ansible_user }}/gitops-demo"
+    repo_dest: "/home/{{ ansible_user }}/tp-devsecops"
 
   tasks:
     - name: Attendre que la VM réponde
