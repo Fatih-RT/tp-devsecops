@@ -100,11 +100,15 @@ secret `argocd-initial-admin-secret`.
 
 ## État de validation
 
-Ces playbooks n'ont jamais été exécutés contre un vrai Proxmox : je n'ai pas accès au tien. La
-syntaxe Ansible est vérifiée et les modules employés existent bien dans la version installée de la
-collection. Le comportement réel reste à confirmer au premier passage.
+`02-install-tp.yml` a été exécuté le 2 décembre 2026 contre la VM 9101 du lab, sur une
+installation existante : 16 tâches réussies, aucun échec. Les étapes déjà faites (Minikube,
+ArgoCD) ont bien été ignorées, ce qui confirme que le playbook est rejouable. Après le passage,
+NGINX répond sur le port 30080 et `nginx-demo` est `Synced` / `Healthy`. Les deux Guestbook le
+deviennent après leur synchronisation manuelle.
 
-Deux points à surveiller au premier essai :
+`01-create-vm.yml` n'a pas été rejoué lors de cette validation, puisque la VM existait déjà.
+
+Deux points à surveiller lors d'une création sur un autre nœud :
 
 - le nom du stockage et celui du pont réseau diffèrent souvent d'une installation à l'autre ;
 - les droits du jeton d'API sont la cause la plus fréquente d'échec au clonage.

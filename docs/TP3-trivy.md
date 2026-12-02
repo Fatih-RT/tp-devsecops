@@ -74,7 +74,12 @@ Scans lancés par GitHub Actions le 11 septembre 2026
 Côté système, la correction est totale : 23 vulnérabilités deviennent 0, dont la disparition de la
 seule critique. Côté bibliothèques, le total passe de 45 à 20, mais il ne tombe pas à zéro.
 
-Les chiffres relevés sur la VM différeront légèrement : la base de CVE de Trivy évolue chaque jour.
+Les chiffres évoluent avec le temps, car la base de CVE de Trivy change chaque jour. Le relevé
+le plus récent sur la VM, du 2 décembre 2026, est dans [`trivy/RESULTATS.md`](../trivy/RESULTATS.md) :
+le périmètre système de `node-fixed` est toujours à zéro, et deux critiques subsistent côté
+bibliothèques (`tar` et `cross-spawn`). Ce relevé documente aussi un piège : un build qui
+réutilise le cache Docker ne rejoue pas `apk upgrade`, et laisse passer des failles système
+déjà corrigées.
 
 La couche système est propre : la mise à jour de la base a fait son travail. En revanche, le npm
 livré dans l'image officielle embarque des bibliothèques JavaScript vulnérables, dont `tar` en
